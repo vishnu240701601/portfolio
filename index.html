@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnu D - Full Stack Developer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+/* CSS Variables */
+:root {
+  --bg-dark: #07070b;
+  --bg-card: rgba(255, 255, 255, 0.02);
+  --bg-card-hover: rgba(255, 255, 255, 0.05);
+  --cyan: #00d4ff;
+  --violet: #7c3aed;
+  --text-main: #f8fafc;
+  --text-sec: #a0aec0;
+  --border: rgba(255, 255, 255, 0.08);
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --gradient: linear-gradient(90deg, var(--cyan), var(--violet));
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.6;
+}
+
+/* Custom Cursor */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--cyan);
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--violet);
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--gradient);
+  z-index: 10000;
+  width: 0%;
+}
+
+/* Scroll to Top */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  cursor: none;
+}
+.scroll-top-btn:hover {
+  background: var(--gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Particles Background */
+#particlesCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Utility Classes */
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  align-self: center; /* Robust flex child centering */
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--gradient);
+  border-radius: 2px;
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(7, 7, 11, 0.8);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+.nav-links a {
+  color: var(--text-sec);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a:hover {
+  color: var(--text-main);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+.hamburger {
+  display: none;
+  cursor: none;
+}
+
+/* Sections */
+section {
+  padding: 120px 8%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Home Section */
+#home {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.home-text {
+  flex: 1;
+}
+.home-text h3 {
+  font-size: 1.5rem;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.home-text h1 {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+.home-text h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-sec);
+}
+.home-text p {
+  font-size: 1.1rem;
+  color: var(--text-sec);
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 2rem;
+}
+.social-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+.social-links a:hover {
+  background: var(--gradient);
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: var(--gradient);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: none;
+  font-family: var(--font-body);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--violet);
+  color: var(--text-main);
+}
+.btn-outline:hover {
+  background: var(--violet);
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+}
+
+/* Avatar Placeholder */
+.avatar-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.avatar-wrapper {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+}
+.avatar-wrapper::before, .avatar-wrapper::after {
+  content: '';
+  position: absolute;
+  top: -4px; left: -4px; right: -4px; bottom: -4px;
+  border-radius: 50%;
+  background: var(--gradient);
+  background-size: 300% 300%;
+  animation: glowingBorder 4s ease infinite;
+  z-index: -1;
+}
+.avatar-wrapper::after {
+  filter: blur(20px);
+}
+@keyframes glowingBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-dark);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 7rem;
+  font-weight: 800;
+  color: var(--text-main);
+  text-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+}
+
+/* About Section */
+#about {
+  background: linear-gradient(180deg, var(--bg-dark), #09090e);
+}
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  align-self: center;
+}
+.about-content p {
+  font-size: 1.2rem;
+  color: var(--text-sec);
+  margin-bottom: 1.5rem;
+}
+
+/* Skills Section */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  align-self: center;
+}
+.skill-category {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: transform 0.3s, background 0.3s;
+}
+.skill-category:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-5px);
+}
+.skill-category h3 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+}
+.skill-category h3 i {
+  color: var(--cyan);
+}
+.skill {
+  margin-bottom: 1.2rem;
+}
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-sec);
+}
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gradient);
+  border-radius: 4px;
+  transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1);
+}
+
+/* Projects Section */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 800px;
+  margin: 0 auto;
+  align-self: center;
+  width: 100%;
+}
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+.project-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+.project-card p {
+  color: var(--text-sec);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+.tags span {
+  padding: 6px 14px;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--cyan);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+.project-links {
+  display: flex;
+  gap: 15px;
+}
+
+/* Contact Section */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-self: center;
+  width: 100%;
+}
+.contact-info h3 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.contact-info p {
+  color: var(--text-sec);
+  margin-bottom: 2rem;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 1.5rem;
+}
+.info-item i {
+  width: 45px;
+  height: 45px;
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--violet);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+.info-item a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: color 0.3s;
+}
+.info-item a:hover {
+  color: var(--cyan);
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--cyan);
+}
+.contact-form button {
+  cursor: none;
+  font-size: 1rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-sec);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  #home {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 150px;
+  }
+  .home-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact-container {
+    grid-template-columns: 1fr;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1001;
+  }
+  .hamburger .line {
+    width: 30px;
+    height: 2px;
+    background: var(--text-main);
+    transition: 0.3s;
+  }
+  .nav-links {
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 60%;
+    height: 100vh;
+    background: #07070b;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.4s ease;
+    border-left: 1px solid var(--border);
+  }
+  .nav-links.active {
+    right: 0;
+  }
+  .hamburger.toggle .line:nth-child(1) {
+    transform: rotate(-45deg) translate(-6px, 5px);
+  }
+  .hamburger.toggle .line:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.toggle .line:nth-child(3) {
+    transform: rotate(45deg) translate(-6px, -5px);
+  }
+  
+  .cursor-dot, .cursor-outline {
+    display: none !important;
+  }
+  body, a, button, input, textarea {
+    cursor: auto !important;
+  }
+  .avatar-wrapper {
+    width: 250px;
+    height: 250px;
+  }
+  .avatar-inner {
+    font-size: 5rem;
+  }
+  .home-text h1 {
+    font-size: 3rem;
+  }
+  .home-text h2 {
+    font-size: 1.5rem;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top-btn"><i class="fas fa-arrow-up"></i></div>
+
+    <!-- Particles Background -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#home" class="logo">Vishnu<span class="gradient-text">.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="home-text fade-in">
+            <h3>Hello, World! I am</h3>
+            <h1>Vishnu D</h1>
+            <h2><span class="gradient-text type-text"></span><span class="cursor">|</span></h2>
+            <p>Passionate Computer Science student focused on full stack development, building real-world projects with clean UI and strong backend logic.</p>
+            <div class="social-links">
+                <a href="https://github.com/vishnu240701601" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="mailto:vishnu.d09122006@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+        <div class="avatar-container fade-in">
+            <div class="avatar-wrapper">
+                <img class="avatar-inner" src="assests/images/WhatsApp%20Image%202025-12-19%20at%2017.14.58_4d0847e8.jpg" alt="Vishnu Profile" style="object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title fade-in">About Me</h2>
+        <div class="about-content fade-in">
+            <p>I am a passionate <strong>Computer Science Engineering student</strong> focused on full stack development. I love building real-world projects with clean, intuitive user interfaces and robust, scalable backend logic.</p>
+            <p>Currently, I am expanding my technical boundaries by continuously strengthening my foundations in <strong>Data Structures, Algorithms, and Operating Systems</strong>.</p>
+            <p>When I am not coding, I enjoy exploring new technologies and constantly trying to level up my problem-solving skills.</p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title fade-in">My Skills</h2>
+        <div class="skills-grid">
+            <!-- Frontend -->
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+                <div class="skill">
+                    <div class="skill-info"><span>HTML & CSS</span><span>90%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info"><span>JavaScript</span><span>85%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info"><span>React</span><span>80%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+                </div>
+            </div>
+            
+            <!-- Backend -->
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-server"></i> Backend & Database</h3>
+                <div class="skill">
+                    <div class="skill-info"><span>Node.js</span><span>75%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="75%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info"><span>Python</span><span>70%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="70%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info"><span>SQL</span><span>85%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+                </div>
+            </div>
+
+            <!-- CS Fundamentals -->
+            <div class="skill-category fade-in">
+                <h3><i class="fas fa-brain"></i> CS & Tools</h3>
+                <div class="skill">
+                    <div class="skill-info"><span>Data Structures & Algorithms</span><span>80%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info"><span>Operating Systems</span><span>75%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="75%"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-info"><span>Git, GitHub & Linux</span><span>85%</span></div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title fade-in">Featured Project</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <h3>Hospital Queue Management System</h3>
+                <p>A real-time hospital patient queue system that manages patient flow efficiently. Features live tracking, automated updates, and seamless communication to minimize wait times.</p>
+                <div class="tags">
+                    <span><i class="fas fa-circle" style="color: #f1e05a; font-size: 0.7rem; margin-right: 4px;"></i> JavaScript 68.7%</span>
+                    <span><i class="fas fa-circle" style="color: #563d7c; font-size: 0.7rem; margin-right: 4px;"></i> CSS 13.1%</span>
+                    <span><i class="fas fa-circle" style="color: #3572A5; font-size: 0.7rem; margin-right: 4px;"></i> Python 12.6%</span>
+                    <span><i class="fas fa-circle" style="color: #336790; font-size: 0.7rem; margin-right: 4px;"></i> PLpgSQL 4.7%</span>
+                    <span><i class="fas fa-circle" style="color: #e34c26; font-size: 0.7rem; margin-right: 4px;"></i> HTML 0.7%</span>
+                    <span><i class="fas fa-circle" style="color: #3178c6; font-size: 0.7rem; margin-right: 4px;"></i> TypeScript 0.2%</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://mediqueue-360.netlify.app/" target="_blank" class="btn"><i class="fas fa-external-link-alt"></i> Live View</a>
+                    <a href="https://github.com/vishnu240701601/hospital-queue-system" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title fade-in">Contact Me</h2>
+        <div class="contact-container fade-in">
+            <div class="contact-info">
+                <h3>Let's Connect</h3>
+                <p>I am actively looking for new opportunities. Whether you have a question or just want to say hi, I will try my best to get back to you!</p>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:vishnu.d09122006@gmail.com">vishnu.d09122006@gmail.com</a>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-github"></i>
+                    <a href="https://github.com/vishnu240701601" target="_blank">github.com/vishnu240701601</a>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Vishnu D. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        if (!isTouchDevice) {
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+                
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 500, fill: "forwards" });
+            });
+
+            const hoverElements = document.querySelectorAll('a, button, input, textarea');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '60px';
+                    cursorOutline.style.height = '60px';
+                    cursorOutline.style.backgroundColor = 'rgba(124, 58, 237, 0.1)';
+                    cursorOutline.style.borderColor = 'var(--cyan)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorOutline.style.borderColor = 'var(--violet)';
+                });
+            });
+        }
+
+        // Scroll Progress Bar
+        const scrollProgress = document.querySelector('.scroll-progress');
+        window.addEventListener('scroll', () => {
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            const progressHeight = (window.scrollY / totalHeight) * 100;
+            scrollProgress.style.width = progressHeight + "%";
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.querySelector('.scroll-top-btn');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('toggle');
+                }
+            });
+        });
+
+        // Typing Animation
+        const textArray = ["Full Stack Developer", "Computer Science Student"];
+        let typeIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.querySelector(".type-text");
+
+        function type() {
+            let currentText = textArray[typeIndex];
+            
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            typingElement.textContent = currentText.substring(0, charIndex);
+
+            let typeSpeed = isDeleting ? 40 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                typeIndex = (typeIndex + 1) % textArray.length;
+                typeSpeed = 500; // Pause before next word
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        type();
+
+        // Intersection Observer (Fade-in animations)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Specific logic for skill bars
+                    if(entry.target.classList.contains('skill-category')) {
+                        const bars = entry.target.querySelectorAll('.progress-fill');
+                        bars.forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Particle Background System
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        const numberOfParticles = Math.min(100, Math.floor((window.innerWidth * window.innerHeight) / 10000));
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                // Randomly cyan, violet, or whiteish
+                const colors = ['rgba(0, 212, 255, 0.3)', 'rgba(124, 58, 237, 0.3)', 'rgba(255, 255, 255, 0.2)'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if(this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if(this.y > canvas.height) this.y = 0;
+                else if(this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function init() {
+            particlesArray = [];
+            for(let i=0; i<numberOfParticles; i++){
+                particlesArray.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for(let i=0; i<particlesArray.length; i++){
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        
+        init();
+        animateParticles();
+
+        // Handle resize for canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init(); // Reinitialize particles
+        });
+    </script>
+</body>
+</html>
